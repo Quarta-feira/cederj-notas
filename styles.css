@@ -1,15 +1,50 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --canvas: #f4f6f3;
   --paper: #fff;
+  --input-bg: #fff;
   --ink: #172d35;
   --muted: #53666b;
   --green: #245e50;
+  --green-solid: #245e50;
+  --green-hover: #194a3d;
+  --on-green: #fff;
   --line: #c4d0ca;
   --error: #a02a24;
+  --focus: #b5681f;
+  --placeholder: #65777a;
+  --segmented-active: #fff;
+  --segmented-shadow: #172d3514;
+  --result-bg: #e5eee7;
+  --result-line: #becfc3;
+  --result-step-line: #a9bdb0;
+  --result-muted: #3f5950;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   color: var(--ink);
   background: var(--canvas);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #101716;
+    --paper: #172120;
+    --input-bg: #111a19;
+    --ink: #e7efec;
+    --muted: #9eb0ac;
+    --green: #5ec2a4;
+    --green-solid: #2a6f5e;
+    --green-hover: #338370;
+    --on-green: #fff;
+    --line: #2e3f3b;
+    --error: #f28b82;
+    --focus: #e39b4b;
+    --placeholder: #829691;
+    --segmented-active: #233330;
+    --segmented-shadow: #00000040;
+    --result-bg: #162621;
+    --result-line: #2b453d;
+    --result-step-line: #3b5c52;
+    --result-muted: #aac4bc;
+  }
 }
 * {
   box-sizing: border-box;
@@ -37,7 +72,7 @@ select {
   border-radius: 8px;
 }
 :focus-visible {
-  outline: 3px solid #b5681f;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 [hidden] {
@@ -68,8 +103,8 @@ footer {
 .brand-icon {
   display: grid;
   place-items: center;
-  background: var(--green);
-  color: white;
+  background: var(--green-solid);
+  color: var(--on-green);
   width: 36px;
   height: 36px;
   border-radius: 10px;
@@ -198,13 +233,13 @@ legend,
   padding: 6px;
 }
 .segmented input:checked + span {
-  background: white;
-  box-shadow: 0 1px 4px #172d3514;
+  background: var(--segmented-active);
+  box-shadow: 0 1px 4px var(--segmented-shadow);
   color: var(--green);
   font-weight: 700;
 }
 .segmented input:focus-visible + span {
-  outline: 3px solid #b5681f;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 .select-label {
@@ -215,7 +250,7 @@ select,
 .grades input {
   width: 100%;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--input-bg);
   color: var(--ink);
   padding: 12px;
 }
@@ -254,7 +289,7 @@ select {
   font-variant-numeric: tabular-nums;
 }
 input::placeholder {
-  color: #65777a;
+  color: var(--placeholder);
   font-weight: 400;
   font-size: 13px;
 }
@@ -279,9 +314,9 @@ select[aria-invalid="true"] {
   margin-top: 24px;
 }
 .primary {
-  background: var(--green);
-  color: #fff;
-  border: 1px solid var(--green);
+  background: var(--green-solid);
+  color: var(--on-green);
+  border: 1px solid var(--green-solid);
   flex: 1;
   padding: 12px 20px;
   display: flex;
@@ -289,7 +324,7 @@ select[aria-invalid="true"] {
   font-weight: 600;
 }
 .primary:hover {
-  background: #194a3d;
+  background: var(--green-hover);
 }
 .secondary {
   background: transparent;
@@ -301,13 +336,13 @@ select[aria-invalid="true"] {
   background: var(--canvas);
 }
 .result-card {
-  background: #e5eee7;
-  border: 1px solid #becfc3;
+  background: var(--result-bg);
+  border: 1px solid var(--result-line);
   border-radius: 16px;
   padding: 28px;
 }
 .result-heading .step {
-  border-color: #a9bdb0;
+  border-color: var(--result-step-line);
 }
 .result-label {
   letter-spacing: 1.8px;
@@ -331,14 +366,14 @@ select[aria-invalid="true"] {
   margin: 16px 0 8px;
 }
 .result-message {
-  color: #3f5950;
+  color: var(--result-muted);
   font-size: 14px;
   line-height: 1.7;
   margin: 0;
 }
 .calculation {
   margin-top: 24px;
-  border-top: 1px solid #becfc3;
+  border-top: 1px solid var(--result-line);
   padding-top: 16px;
 }
 .calculation p {
@@ -348,7 +383,7 @@ select[aria-invalid="true"] {
   overflow-wrap: anywhere;
 }
 .rounding {
-  color: #3f5950;
+  color: var(--result-muted);
   font-size: 11px;
   line-height: 1.5;
   margin: 20px 0 0;
@@ -433,7 +468,7 @@ footer {
   left: 16px;
   top: -80px;
   padding: 12px;
-  background: white;
+  background: var(--paper);
   z-index: 2;
 }
 .skip:focus {

@@ -40,6 +40,16 @@
   }
 }
 @media print {
+  :root {
+    color-scheme: light;
+    --ink: #172d35;
+    --muted: #53666b;
+    --green: #245e50;
+    --result-bg: #fff;
+    --result-line: #becfc3;
+    --result-step-line: #a9bdb0;
+    --result-muted: #3f5950;
+  }
   body {
     background: white;
   }
