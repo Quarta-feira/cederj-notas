@@ -14,12 +14,12 @@ function pageElement(id) {
   return element;
 }
 
-/** Read and validate a visible grade. Example: readGrade('ad1').
- * @param {string} id @returns {number} */
-function readGrade(id) {
+/** Read and validate a visible grade. Example: readGrade('distancia-1', 'AD1').
+ * @param {string} id @param {string} [label] @returns {number} */
+function readGrade(id, label = id.toUpperCase()) {
   const field = /** @type {HTMLInputElement} */ (pageElement(id));
   try {
-    return GradeMath.parseGrade(field.value, id.toUpperCase());
+    return GradeMath.parseGrade(field.value, label);
   } catch (exception) {
     field.setAttribute("aria-invalid", "true");
     field.focus();
@@ -44,8 +44,8 @@ function readWeight() {
  * @returns {GradeResult} */
 function collectResult() {
   const weight = readWeight();
-  const ad1 = readGrade("ad1");
-  const ad2 = readGrade("ad2");
+  const ad1 = readGrade("distancia-1", "AD1");
+  const ad2 = readGrade("distancia-2", "AD2");
   const special = new FormData(gradeForm).get("mode") === "special";
   if (special)
     return GradeMath.calculateSpecial({
