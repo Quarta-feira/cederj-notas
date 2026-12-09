@@ -1,0 +1,61 @@
+@media (max-width: 760px) {
+  .topbar,
+  main,
+  footer {
+    width: calc(100% - 32px);
+  }
+  .topbar {
+    min-height: 76px;
+  }
+  .tag {
+    display: none;
+  }
+  .intro {
+    padding: 32px 0 28px;
+  }
+  h1 {
+    letter-spacing: -1px;
+  }
+  .desktop-break {
+    display: none;
+  }
+  .workspace,
+  .guide-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .card,
+  .result-card {
+    padding: 22px;
+  }
+  .result-label {
+    margin-top: 28px;
+  }
+  .guide {
+    margin-top: 28px;
+  }
+  footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  .topbar,
+  .intro,
+  .input-card,
+  .guide,
+  .source,
+  .privacy-note,
+  footer {
+    display: none;
+  }
+  .workspace {
+    display: block;
+  }
+  .result-card {
+    background: white;
+  }
+}

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Calcule sua nota no CEDERJ com ADs, APs, AP3 e APE. Veja o cálculo passo a passo, sem cadastro."
+    />
+    <title>Nota CEDERJ · Calculadora de disciplina</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="responsive.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script src="grade-math.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#calculator">Ir para a calculadora</a>
+    <header class="topbar">
+      <a class="brand" href="./index.html"
+        ><span class="brand-icon" aria-hidden="true">n.</span> nota<span
+          class="brand-light"
+          >CEDERJ</span
+        ></a
+      ><span class="tag">FEITO PARA ESTUDAR</span>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">SUA DISCIPLINA, PASSO A PASSO</p>
+        <h1 id="title">
+          Entenda sua nota.<br /><span>Planeje a próxima avaliação.</span>
+        </h1>
+        <p>
+          Reúna suas ADs e APs. Veja a média do semestre e descubra<br
+            class="desktop-break"
+          />
+          quanto precisa na AP3, conforme o peso da sua disciplina.
+        </p>
+      </section>
+      <div class="workspace" id="calculator">
+        <section class="card input-card" aria-labelledby="form-title">
+          <div class="card-heading">
+            <span class="step">01</span>
+            <div>
+              <h2 id="form-title">Suas avaliações</h2>
+              <p>Use as notas na escala de 0 a 10.</p>
+            </div>
+          </div>
+          <form id="grade-form" novalidate>
+            <fieldset class="mode-field">
+              <legend>Tipo de avaliação</legend>
+              <div class="segmented">
+                <label
+                  ><input
+                    type="radio"
+                    name="mode"
+                    value="regular"
+                    checked
+                  /><span>Regular · ADs e APs</span></label
+                ><label
+                  ><input type="radio" name="mode" value="special" /><span
+                    >Especial · APE</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+            <label class="select-label" for="weight">Peso das avaliações</label
+            ><select id="weight" required>
+              <option value="">Selecione conforme o guia</option>
+              <option value="0.2">AD 20% + AP 80%</option>
+              <option value="0.3">AD 30% + AP 70%</option>
+              <option value="0.4">AD 40% + AP 60%</option>
+            </select>
+            <p class="hint">
+              O peso varia entre disciplinas. Consulte o guia antes de calcular.
+            </p>
+            <fieldset class="grades">
+              <legend>Avaliações a distância <span>AD</span></legend>
+              <div class="field-pair">
+                <label for="ad1"
+                  >AD1<input
+                    id="ad1"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="Ex.: 8,5"
+                    required /></label
+                ><label for="ad2"
+                  >AD2<input
+                    id="ad2"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="Ex.: 7,0"
+                    required
+                /></label>
+              </div>
+            </fieldset>
+            <fieldset class="grades" id="regular-fields">
+              <legend>Avaliações presenciais <span>AP</span></legend>
+              <div class="field-pair">
+                <label for="ap1"
+                  >AP1<input
+                    id="ap1"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="Ex.: 6,0"
+                    required /></label
+                ><label for="ap2"
+                  >AP2<input
+                    id="ap2"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="Ex.: 5,0"
+                    required
+                /></label>
+              </div>
+              <div class="ap3-field">
+                <label for="ap3"
+                  >AP3 <span class="optional">opcional</span
+                  ><input
+                    id="ap3"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="Preencha se já fez a AP3"
+                /></label>
+                <p class="hint">
+                  Com NS abaixo de 6, calculamos também quanto você precisa.
+                </p>
+              </div>
+            </fieldset>
+            <fieldset class="grades" id="special-fields" hidden disabled>
+              <legend>Avaliação presencial especial <span>APE</span></legend>
+              <label for="ape"
+                >Nota da APE<input
+                  id="ape"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="Ex.: 7,0"
+                  required
+              /></label>
+              <p class="hint">
+                Use este modo se sua avaliação especial foi autorizada.
+              </p>
+            </fieldset>
+            <p id="form-error" class="error" role="alert" hidden></p>
+            <div class="actions">
+              <button class="primary" type="submit">
+                Calcular nota <span aria-hidden="true">↗</span></button
+              ><button class="secondary" type="reset">Limpar</button>
+            </div>
+          </form>
+        </section>
+        <aside class="result-column" aria-label="Resultado da disciplina">
+          <section class="result-card" aria-live="polite" aria-atomic="true">
+            <div class="result-heading">
+              <span class="step">02</span>
+              <h2>Seu resultado</h2>
+            </div>
+            <p id="result-label" class="result-label">NOTA DA DISCIPLINA</p>
+            <div id="result-score" class="score">—</div>
+            <p id="result-status" class="result-status">Vamos calcular?</p>
+            <p id="result-message" class="result-message">
+              Preencha suas avaliações ao lado para ver a nota e os próximos
+              passos.
+            </p>
+            <div id="calculation" class="calculation" hidden></div>
+            <p id="rounding-note" class="rounding" hidden>
+              Exibição arredondada em até 4 casas. A situação usa o valor
+              completo.
+            </p>
+          </section>
+          <div class="privacy-note">
+            <span aria-hidden="true">○</span>
+            <p>
+              <strong>Só no seu navegador.</strong><br />Sem cadastro. As notas
+              são apagadas ao recarregar.
+            </p>
+          </div>
+        </aside>
+      </div>
+      <section class="guide" aria-labelledby="guide-title">
+        <div>
+          <p class="eyebrow">COMO FUNCIONA</p>
+          <h2 id="guide-title">A conta por trás da nota</h2>
+        </div>
+        <div class="guide-grid">
+          <article>
+            <span class="guide-number">01 / SEMESTRE</span>
+            <h3>AD + AP, com seus pesos</h3>
+            <p>
+              N1 e N2 combinam as avaliações de cada etapa. A média das duas é a
+              nota do semestre, NS. Com NS ≥ 6, há aprovação por nota.
+            </p>
+          </article>
+          <article>
+            <span class="guide-number">02 / TERCEIRA AVALIAÇÃO</span>
+            <h3>Uma nova nota com a AP3</h3>
+            <p>
+              Se NS &lt; 6, a nota final é a média entre a AP3 e a maior nota
+              entre N1 e N2. A aprovação por nota exige NF ≥ 5.
+            </p>
+          </article>
+          <article>
+            <span class="guide-number">03 / CONFIRA O GUIA</span>
+            <h3>Cada disciplina tem critérios</h3>
+            <p>
+              Frequência e atividades obrigatórias também podem contar. A
+              calculadora aplica as fórmulas gerais e não determina o direito à
+              AP3 ou à APE.
+            </p>
+          </article>
+        </div>
+      </section>
+      <details class="source">
+        <summary>Fonte e regras da avaliação especial</summary>
+        <p>
+          Na APE, calculamos a média das ADs e combinamos com a APE usando os
+          pesos escolhidos. A nota final especial é o maior valor entre essa
+          combinação e a própria APE. A aprovação por nota exige NFE ≥ 5.
+        </p>
+        <p>
+          O artigo 10 prevê AP3 também por ausência em AP1 ou AP2. Este
+          simulador segue o fluxo numérico do artigo 12; confira o procedimento
+          da sua disciplina em caso de ausência.
+        </p>
+        <p>
+          Base:
+          <a
+            href="https://www.cecierj.edu.br/wp-content/uploads/2026/03/Regimento-Academico-2026.pdf"
+            >Regimento Acadêmico CEDERJ 2026</a
+          >, artigos 9 a 13 e 20. Consulta em 06/09/2026.
+        </p>
+      </details>
+      <noscript
+        ><p class="error">
+          Ative o JavaScript no navegador para calcular as notas. As regras
+          estão descritas acima.
+        </p></noscript
+      >
+    </main>
+    <footer>
+      <span
+        >nota CEDERJ <span aria-hidden="true">/</span> Um apoio para seus
+        estudos.</span
+      ><span>Projeto independente, sem vínculo institucional.</span>
+    </footer>
+  </body>
+</html>
