@@ -14,7 +14,7 @@ Largura máxima de 1120px, margens fluidas e espaçamento em múltiplos de 4px. 
 
 ## Componentes e estados
 
-Botões com altura mínima de 44px e foco visível. Campos com altura mínima de 48px. Abas implementadas como grupo de opções nativas. Peso sem escolha inicial para evitar um cálculo com critério presumido. Resultado inicial usa travessão visual e instrução; ao editar uma nota, o resultado anterior é removido até recalcular. Erros aparecem em texto e levam o foco ao campo correspondente. Modo APE oculta campos sem aplicação, sem reaproveitar valores antigos após a troca.
+Botões com altura mínima de 44px e foco visível. Campos com altura mínima de 48px. Abas implementadas como grupo de opções nativas. Peso inicia em AD 20% + AP 80% por padrão, podendo ser alterado conforme o guia da disciplina. Resultado inicial usa travessão visual e instrução; ao editar uma nota, o resultado anterior é removido até recalcular. Erros aparecem em texto e levam o foco ao campo correspondente. Modo APE oculta campos sem aplicação, sem reaproveitar valores antigos após a troca.
 
 ## Conteúdo e acessibilidade
 

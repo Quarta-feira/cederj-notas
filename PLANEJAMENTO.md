@@ -20,7 +20,7 @@ Fonte consultada em 06/09/2026: [Regimento Acadêmico 2026, artigos 9 a 13 e 20]
 ## Experiência
 
 1. Escolher avaliação regular ou especial.
-2. Selecionar o peso informado no guia. Nenhum peso vem selecionado.
+2. Conferir o peso informado no guia (AD 20% + AP 80% selecionado por padrão, alterável para 30/70 ou 40/60).
 3. Preencher notas de 0 a 10, com ponto ou vírgula. Campo vazio não equivale a zero.
 4. Calcular e conferir resultado, situação por nota e memória de cálculo.
 5. Quando NS < 6, informar AP3 ou consultar a nota mínima necessária.
