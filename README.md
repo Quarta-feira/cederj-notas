@@ -1,10 +1,12 @@
 # Nota CEDERJ
 
-Calculadora estática da nota de uma disciplina, com ADs, APs, AP3 e avaliação presencial especial (APE). Funciona offline abrindo index.html e pode ser publicada no GitHub Pages.
+Calculadora estática da nota de uma disciplina, com ADs, APs, AP3 e avaliação presencial especial (APE).
 
 ## Usar
 
-Abra `index.html` no navegador. Escolha o modo e o peso da AD conforme o guia da disciplina, informe as notas e clique em **Calcular nota**. Aceita ponto e vírgula, de 0 a 10. Campo vazio não vale zero. AP3 é opcional enquanto você consulta a nota necessária.
+**[Abra a calculadora de notas](https://quarta-feira.github.io/cederj-notas/)** ou abra `index.html` no navegador para usar offline.
+
+Escolha o modo e o peso da AD conforme o guia da disciplina, informe as notas e clique em **Calcular nota**. Aceita ponto e vírgula, de 0 a 10. Campo vazio não vale zero. AP3 é opcional enquanto você consulta a nota necessária.
 
 O resultado mostra N1, N2 e NS ou a memória da APE. Se NS < 6, apresenta a nota mínima necessária na AP3 e, quando preenchida, a NF. Não calcula CR nem substitui o histórico acadêmico. Nenhuma nota é enviada ou salva: recarregar ou fechar a página apaga os campos.
 
@@ -19,14 +21,9 @@ O resultado mostra N1, N2 e NS ou a memória da APE. Se NS < 6, apresenta a nota
 
 As decisões usam os valores completos; a interface exibe até quatro casas. A meta de AP3 é arredondada para cima em centésimos.
 
-## Publicar no GitHub Pages
+## GitHub Pages
 
-1. Envie os arquivos para um repositório.
-2. Em Settings → Pages, escolha Deploy from a branch.
-3. Selecione a branch que contém os arquivos e a pasta / (root).
-4. Salve e aguarde o endereço informado pelo GitHub.
-
-Não há build, instalação de pacotes ou configuração de domínio obrigatória. Os caminhos são relativos. A publicação ainda não foi feita.
+O site está publicado no GitHub Pages. Os arquivos usam caminhos relativos e funcionam em qualquer hospedagem estática sem etapa de build ou instalação de pacotes.
 
 ## Desenvolvimento e testes
 
@@ -38,7 +35,12 @@ Requer Node.js apenas para testes. Execute `npm test`. Para verificar o site via
 - `grade-math.js`: validação e cálculo, sem acesso ao navegador.
 - `app.js`: formulário e resultado.
 - `tests/grade-math.test.cjs`: testes do cálculo.
+- `tests/privacy-scan.test.cjs`: varredura automatizada de segredos e informações privadas.
 - `PLANEJAMENTO.md`: escopo e critérios.
 - `DESIGN.md`: regras de design.
 
 Sem dependências de execução e sem chamadas externas. O link para o regimento precisa de internet. Testes de navegador e suas limitações estão registrados em `VALIDACAO.md`.
+
+## Licença
+
+[MIT](LICENSE)
