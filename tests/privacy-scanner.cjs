@@ -107,7 +107,10 @@ function scanTextForPrivateInfo(filePath, content) {
 /** @param {string} filePath @param {number} line @param {string} text @param {PrivacyFinding[]} findings @returns {void} */
 function collectLineFindings(filePath, line, text, findings) {
   for (const rule of CONTENT_RULES) {
-    for (const match of text.matchAll(rule.pattern)) {
+    // Todas as regras são globais. O último exec sem resultado zera lastIndex.
+    /** @type {RegExpExecArray | null} */
+    let match;
+    while ((match = rule.pattern.exec(text)) !== null) {
       const value = match[0].trim();
       if (rule.allow?.(value)) continue;
       findings.push({ filePath, line, ruleId: rule.id, sample: value });
