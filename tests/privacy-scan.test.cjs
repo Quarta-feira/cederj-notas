@@ -61,6 +61,20 @@ test("scanTextForPrivateInfo detecta segredos, caminhos locais, e-mails, CPFs e 
   ]);
 });
 
+test("scanTextForPrivateInfo encontra ocorrências sucessivas sem pular linhas", () => {
+  const marker = ["-----BEGIN ", "PRIVATE KEY-----"].join("");
+  const content = `${marker} ${marker}\r\n${marker}`;
+  const findings = scanTextForPrivateInfo("sample.js", content);
+  assert.deepEqual(
+    findings.map(({ line, sample }) => [line, sample]),
+    [
+      [1, marker],
+      [1, marker],
+      [2, marker],
+    ],
+  );
+});
+
 test("scanTextForPrivateInfo ignora placeholders sintéticos seguros", () => {
   const safeContent = [
     "const mail = 'contato@example.com';",
