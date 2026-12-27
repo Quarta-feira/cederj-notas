@@ -54,7 +54,12 @@ for (const raw of ["", "0", "0.25", "20", "abc"]) {
   test(`peso inválido: ${raw}`, () =>
     assert.throws(() => parseWeight(raw), /Peso .*20%/));
 }
-test("formatação brasileira", () => assert.equal(formatGrade(7.5), "7,5"));
+test("formatação brasileira mantém a precisão entre chamadas", () => {
+  assert.equal(formatGrade(7.5), "7,5");
+  assert.equal(formatGrade(10), "10,0");
+  assert.equal(formatGrade(4.12346), "4,1235");
+  assert.equal(formatGrade(0), "0,0");
+});
 test("NS exatamente 6 aprova e ignora AP3 para melhoria", () => {
   const result = calculateRegular({
     ad1: 6,
