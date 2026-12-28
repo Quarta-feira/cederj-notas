@@ -8,7 +8,9 @@ Calculadora estática da nota de uma disciplina, com ADs, APs, AP3 e avaliação
 
 Escolha o modo e o peso da AD conforme o guia da disciplina, informe as notas e clique em **Calcular nota**. Aceita ponto e vírgula, de 0 a 10. Campo vazio não vale zero. AP3 é opcional enquanto você consulta a nota necessária.
 
-O resultado mostra N1, N2 e NS ou a memória da APE. Se NS < 6, apresenta a nota mínima necessária na AP3 e, quando preenchida, a NF. Não calcula CR nem substitui o histórico acadêmico. Nenhuma nota é enviada ou salva: recarregar ou fechar a página apaga os campos.
+O resultado mostra N1, N2 e NS ou a memória da APE. Se NS < 6, apresenta a nota mínima necessária na AP3 e, quando preenchida, a NF. Não calcula CR nem substitui o histórico acadêmico. A calculadora não envia nem salva as notas. Use **Limpar** para apagar os campos e o resultado.
+
+Consulte a [Política de privacidade](https://quarta-feira.github.io/cederj-notas/privacidade.html) para saber como funciona o cálculo local e quais dados o GitHub Pages registra ao acessar o site.
 
 ## Critérios
 
