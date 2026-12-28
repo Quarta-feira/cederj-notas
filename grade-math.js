@@ -28,13 +28,17 @@ function parseWeight(raw) {
   return weight;
 }
 
+/** @type {Intl.NumberFormat | undefined} */
+let gradeFormatter;
+
 /** Format a display value without changing calculation precision. Example: formatGrade(7.5).
  * @param {number} grade @returns {string} */
 function formatGrade(grade) {
-  return grade.toLocaleString("pt-BR", {
+  gradeFormatter ??= new Intl.NumberFormat("pt-BR", {
     minimumFractionDigits: 1,
     maximumFractionDigits: 4,
   });
+  return gradeFormatter.format(grade);
 }
 
 /** Combine grades as integers to preserve threshold comparisons. Example: weightedUnits(8, 6, 0.3).
